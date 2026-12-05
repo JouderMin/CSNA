@@ -9,8 +9,9 @@
 - **TeX Live** — provides `xelatex` / `xdvipdfmx`; `lualatex` is an optional recipe.
 - **texmake** 0.1.0 — a Rust build tool; the configuration schema is documented in the first-line comment of the root `texmake.toml`.
 - **Fonts**:
-  - The `CSNABook` class uses the `concrete` preset from `fontsetup`; it ships with TeX Live.
-  - The `CSNABook-Times` class needs system fonts:
+  - By default the `CSNABook` class uses the `concrete` preset from `fontsetup`; it ships with TeX Live.
+  - `\documentclass[ncm]{CSNABook}` switches to the `fontsetup` default (New Computer Modern).
+  - `\documentclass[times]{CSNABook}` uses Times Ten and MTPro2 Math, which need to be installed on the system:
     - **Times Ten** (`TimesTen.ttf` / `TimesTenItalic.ttf` / `TimesTenBold.ttf` / `TimesTenBoldItalic.ttf`);
     - **MTPro2 Math** (`MTPro2Math.otf`).
 

@@ -1,13 +1,32 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{CSNABook}[2026/12/02 CSNA book class]
+\ProvidesClass{CSNABook}[2026/12/05 CSNA book class]
 
+\newif\ifcsna@times
+\csna@timesfalse
+\newif\ifcsna@ncm
+\csna@ncmfalse
+\DeclareOption{times}{\csna@timestrue}
+\DeclareOption{ncm}{\csna@ncmtrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 
-\LoadClass[a4paper, 11pt, openany]{book}
+\LoadClass[a4paper,11pt,openany]{book}
 
-\RequirePackage[hidelinks, pdfversion=2.0]{hyperref}
+\RequirePackage[hidelinks,pdfversion=2.0]{hyperref}
+
+\ifcsna@times
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{Times Ten}
+\setmathfont{MTPro2 Math}
+\else
+\ifcsna@ncm
+\RequirePackage[default]{fontsetup}
+\else
 \RequirePackage[concrete]{fontsetup}
+\fi
+\fi
+
 \RequirePackage{fixdif}
 \RequirePackage{geometry}
 \RequirePackage{graphicx}
@@ -16,6 +35,7 @@
 \RequirePackage{xcolor-material}
 \RequirePackage{tikz}
 \RequirePackage{physics2}
+\RequirePackage{amsthm}
 \RequirePackage{siunitx}
 \RequirePackage{tasks}
 \RequirePackage{microtype}
@@ -25,6 +45,9 @@
 \usephysicsmodule{ab}
 \UseTblrLibrary{diagbox}
 \setlist{nosep}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
 
 \newcommand\csna@titlea{}
 \newcommand\csna@titleb{}
@@ -66,4 +89,3 @@
     \vspace{1cm}%
   \end{titlepage}%
 }
-

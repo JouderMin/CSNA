@@ -1,0 +1,111 @@
+\chapter{Functions}
+
+Calculus is the study of functions: what they are, how they behave, and how they
+combine. This chapter lays that foundation, and covers the following topics:
+
+\begin{itemize}
+  \item mappings and functions: domain, codomain, and range;
+  \item properties of functions: boundedness, monotonicity, parity, and
+        periodicity;
+  \item inverse functions;
+  \item composition of functions;
+  \item basic elementary functions;
+  \item trigonometry: angles in radians, trigonometric functions, and
+        trigonometric identities.
+\end{itemize}
+
+\section{Mappings and Functions}
+
+A mapping is a rule for assigning to each object another object. Consider the
+following situations.
+
+\begin{enumerate}
+  \item Each student in the class is assigned exactly one student number.
+  \item The rule $x \mapsto x^2$ sends every real number to a single real
+        number.
+  \item The rule $x \mapsto 1/x$ applies to every real number except $0$.
+  \item The rule $x \mapsto \pm\sqrt{x}$ assigns two values to every positive
+        $x$.
+  \item Every ASCII character is assigned exactly one code.
+  \item Every string is sent to exactly one hash bucket.
+  \item The constant rule $x \mapsto c$ forgets the input entirely, and the
+        identity rule $x \mapsto x$ preserves it entirely.
+\end{enumerate}
+
+\medskip
+All but the fourth of these situations share one feature: each assigns to an
+object of one collection exactly one object of another. The definition below
+isolates that feature.
+
+\begin{definition}
+  A \emph{mapping} $f$ from a set $A$ to a set $B$ is a rule that assigns to
+  every object of $A$ exactly one object of $B$; we write $f \colon A \to B$.
+  The set $A$ is the \emph{domain} of $f$ and the set $B$ its \emph{codomain}.
+  The set of values actually taken, $f(A) = \{\, f(a) : a \in A \,\}$, is called
+  the \emph{range}, or \emph{image}, of $f$.
+\end{definition}
+
+With this vocabulary, the situations above can be checked one by one.
+
+\begin{enumerate}
+  \item The domain is the class and the codomain a set of student numbers; every
+        student receives exactly one number, so the rule is a mapping.
+  \item The domain and codomain are both $\mathbb{R}$, while the range is the
+        smaller set $[0, \infty)$: a codomain may contain objects that are never
+        taken.
+  \item On $\mathbb{R}$ the rule leaves $0$ without an image; on
+        $\mathbb{R} \setminus \{0\}$ it is a mapping, and its range is
+        $\mathbb{R} \setminus \{0\}$.
+  \item The rule gives a positive $x$ two values, so it is not a mapping: a
+        mapping must assign exactly one.
+  \item The domain need not consist of numbers: every ASCII character is
+        assigned exactly one code.
+  \item Every string is sent to exactly one bucket, though many strings may
+        share a bucket.
+  \item The constant rule has range $\{c\}$, and the identity rule has range
+        equal to its domain.
+\end{enumerate}
+
+\medskip
+The third and fourth checks above carry the lesson. The fourth shows that a rule
+must be single-valued; the third shows that a rule is a mapping only relative
+to a domain, since the same rule can be well defined on one set and undefined
+on another. The first question to ask of any rule is therefore whether it is
+\emph{well defined} on the domain it claims.
+
+\begin{definition}
+  Let $f \colon A \to B$ be a mapping. It is \emph{injective}, or
+  \emph{one-to-one}, if distinct objects of $A$ always have distinct images:
+  $f(a_1) = f(a_2)$ forces $a_1 = a_2$. It is \emph{surjective}, or \emph{onto},
+  if every object of $B$ is actually taken, that is, $f(A) = B$. It is
+  \emph{bijective}, or a \emph{one-to-one correspondence}, if it is both
+  injective and surjective: then each object of $A$ pairs with exactly one
+  object of $B$, and each object of $B$ with exactly one object of $A$.
+\end{definition}
+
+The identity on a set is bijective, the rule $x \mapsto x^2$ from
+$\mathbb{R}$ to $\mathbb{R}$ is neither injective nor surjective, and the rule
+$x \mapsto e^x$ from $\mathbb{R}$ to $\mathbb{R}$ is injective but not
+surjective.
+
+Every function is a mapping, but not every mapping is a function: we reserve
+\emph{function} for the case in which both the domain and the codomain consist
+of numbers. Computer science constantly needs the general case --- a table from
+students to student numbers, a hash from strings to buckets, a transition from
+states to states --- and none of these is a function in the strict sense. When
+the argument of a mapping is itself a function, two further names appear. A
+\emph{functional} maps a function to a number,
+\begin{equation*}
+  I(f) = \int_0^1 f(x)\,\mathrm{d}x, \qquad \mathrm{ev}_{x_{0}}(f)
+       = f(x_{0}), \qquad M(f)
+       = \max_{x \in [0,1]} f(x),
+\end{equation*}
+and an \emph{operator} maps a function to a function, as in $D(f) = f'$. A
+functional is therefore a mapping of functions: its argument is itself a
+function.\footnote{Many texts use ``function'' and ``mapping'' interchangeably;
+this book keeps them apart on purpose, because the distinction is what makes
+the general notion useful in computer science. The same shape reappears in
+programming: a higher-order function takes a function as an argument or returns
+one, just as a functional or an operator does. Note that computer science
+usually calls any mapping a \emph{function}; this book's narrower sense is
+deliberate.}
