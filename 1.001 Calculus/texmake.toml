@@ -1,0 +1,25 @@
+#:schema https://raw.githubusercontent.com/JouderMin/texmake-rs/master/schema/texmake.schema.json
+
+[project]
+name = "1.001 Calculus"
+main = "main.tex"
+output = "build"
+default = "release"
+
+[recipes.release]
+steps = [
+  { latex = "xelatex", args = ["-no-pdf"] },
+  { latex = "xelatex", args = ["-no-pdf"] },
+  { tool = "xdvipdfmx" },
+]
+
+[recipes.release_lua]
+steps = [
+  { latex = "lualatex"},
+  { latex = "lualatex"},
+]
+
+
+[tools.xdvipdfmx]
+command = "xdvipdfmx"
+args = ["-q", "-o", "{output}/{main_stem}.pdf", "{output}/{main_stem}.xdv"]

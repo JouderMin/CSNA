@@ -1,0 +1,4 @@
+#:schema https://raw.githubusercontent.com/JouderMin/texmake-rs/master/schema/texmake.schema.json
+
+[workspace]
+members = ["1.001 Calculus"]
