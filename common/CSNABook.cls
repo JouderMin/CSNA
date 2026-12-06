@@ -5,8 +5,11 @@
 \csna@timesfalse
 \newif\ifcsna@ncm
 \csna@ncmfalse
+\newif\ifcsna@euler
+\csna@eulerfalse
 \DeclareOption{times}{\csna@timestrue}
 \DeclareOption{ncm}{\csna@ncmtrue}
+\DeclareOption{euler}{\csna@eulertrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 
@@ -23,7 +26,15 @@
 \ifcsna@ncm
 \RequirePackage[default]{fontsetup}
 \else
+\ifcsna@euler
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{beton}
+\RequirePackage{eulervm}
+\else
 \RequirePackage[concrete]{fontsetup}
+\fi
 \fi
 \fi
 
@@ -63,26 +74,26 @@
   \begin{titlepage}%
     \newlength{\widthA}%
     \newlength{\widthB}%
-    \settowidth{\widthA}{\textls[150]{\fontsize{34}{26}\selectfont\csna@titlea}}%
-    \settowidth{\widthB}{\textls[150]{\fontsize{34}{26}\selectfont\csna@titleb}}%
+    \settowidth{\widthA}{{\fontsize{34}{26}\selectfont\csna@titlea}}%
+    \settowidth{\widthB}{{\fontsize{34}{26}\selectfont\csna@titleb}}%
     \thispagestyle{empty}%
-    \noindent{\fontsize{16}{22}\selectfont\addfontfeatures{FakeSlant=0.2}\csna@serise\par}%
+    \noindent{\fontsize{16}{22}\selectfont\itshape\csna@serise\par}%
     \vspace*{4cm}%
     \noindent%
-    {\textls[150]{\fontsize{34}{26}\selectfont\csna@titlea}}%
+    {{\fontsize{34}{26}\selectfont\csna@titlea}}%
     \par\vspace{0.5em}%
     \noindent\rule{\maxof{\widthA}{\widthB}}{0.5pt}\par
     \vspace{1.5em}%
     \noindent
-    {\textls[150]{\fontsize{34}{26}\selectfont\csna@titleb}}%
+    {{\fontsize{34}{26}\selectfont\csna@titleb}}%
     \par\vspace{0.7em}%
-    \noindent{\fontsize{16}{22}\selectfont\addfontfeatures{FakeSlant=0.2}\csna@version\par}%
+    \noindent{\fontsize{16}{22}\selectfont\itshape\csna@version\par}%
     \vfill%
     \noindent%
     {\fontsize{20}{24}\selectfont Jouder Min}%
     \vspace{0.2em}%
     \par\noindent%
-    {\fontsize{10}{12}\selectfont\addfontfeatures{FakeSlant=0.2}CSNA Team}%
+    {\fontsize{10}{12}\selectfont\itshape CSNA Team}%
     \vfill%
     \noindent%
     \includegraphics[width=6cm]{\csna@logo}\par%
