@@ -55,7 +55,7 @@
 \geometry{margin=2.5cm}
 \usephysicsmodule{ab}
 \UseTblrLibrary{diagbox}
-\setlist{nosep}
+\setlist{noitemsep}
 
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[section]
