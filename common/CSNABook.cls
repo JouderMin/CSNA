@@ -1,59 +1,86 @@
-\NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{CSNABook}[2026/12/05 CSNA book class]
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesClass{CSNABook}[2026/12/13 CSNA book class]
 
-\newif\ifcsna@times
-\csna@timesfalse
-\newif\ifcsna@ncm
-\csna@ncmfalse
-\newif\ifcsna@euler
-\csna@eulerfalse
-\newif\ifcsna@stixtwo
-\csna@stixtwofalse
-\newif\ifcsna@timesten
-\csna@timestenfalse
-\DeclareOption{times}{\csna@timestrue}
-\DeclareOption{ncm}{\csna@ncmtrue}
-\DeclareOption{euler}{\csna@eulertrue}
-\DeclareOption{stixtwo}{\csna@stixtwotrue}
-\DeclareOption{timesten}{\csna@timestentrue}
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
-\ProcessOptions\relax
+\ExplSyntaxOn
+
+\bool_new:N \l__csna_nolabelsep_bool
+\bool_new:N \l__csna_index_bool
+\bool_set_true:N \l__csna_index_bool
+\str_new:N \l__csna_font_str
+\str_set:Nn \l__csna_font_str { concrete }
+\bool_new:N \l__csna_font_seen_bool
+
+\cs_new_protected:Npn \__csna_select_font:n #1
+  {
+    \bool_if:NTF \l__csna_font_seen_bool
+      {
+        \ClassError { CSNABook }
+          { Only~one~font~option~may~be~given }
+          { You~passed~more~than~one~of~concrete,~ncm,~euler,~stixtwo,~times. }
+      }
+      {
+        \str_case:nnF {#1}
+          {
+            { concrete } { }
+            { ncm }      { }
+            { euler }    { }
+            { stixtwo }  { }
+            { times }    { }
+          }
+          {
+            \ClassError { CSNABook } { Unknown~font~'#1' }
+              { Use~one~of~concrete,~ncm,~euler,~stixtwo,~times. }
+          }
+        \bool_set_true:N \l__csna_font_seen_bool
+        \str_set:Nn \l__csna_font_str {#1}
+      }
+  }
+
+\keys_define:nn { CSNABook }
+  {
+    font       .code:n = { \__csna_select_font:n {#1} },
+    times      .code:n = { \__csna_select_font:n { times } },
+    ncm        .code:n = { \__csna_select_font:n { ncm } },
+    euler      .code:n = { \__csna_select_font:n { euler } },
+    stixtwo    .code:n = { \__csna_select_font:n { stixtwo } },
+    nolabelsep .code:n = { \bool_set_true:N \l__csna_nolabelsep_bool },
+    noindex    .code:n = { \bool_set_false:N \l__csna_index_bool },
+    unknown    .code:n = { \PassOptionsToClass { \l_keys_key_str } { book } },
+  }
+\ProcessKeyOptions
+\ExplSyntaxOff
 
 \LoadClass[a4paper,11pt,openany]{book}
 
 \RequirePackage[hidelinks,pdfversion=2.0]{hyperref}
 
-\ifcsna@times
-\RequirePackage{fontspec}
-\RequirePackage{unicode-math}
-\setmainfont{Times New Roman}
-\setmathfont{MTPro2 Math}
-\else
-\ifcsna@timesten
-\RequirePackage{fontspec}
-\RequirePackage{unicode-math}
-\setmainfont{Times Ten}
-\setmathfont{MTPro2 Math}
-\else
-\ifcsna@ncm
-\RequirePackage[default]{fontsetup}
-\else
-\ifcsna@euler
-\RequirePackage[euler]{fontsetup}
-\else
-\ifcsna@stixtwo
-\RequirePackage[stixtwo]{fontsetup}
-\else
-\RequirePackage[concrete]{fontsetup}
-\fi
-\fi
-\fi
-\fi
-\fi
+\ExplSyntaxOn
+\str_case:VnF \l__csna_font_str
+  {
+    { concrete } { \RequirePackage [ concrete ] { fontsetup } }
+    { ncm }      { \RequirePackage [ default ] { fontsetup } }
+    { euler }    { \RequirePackage [ euler ] { fontsetup } }
+    { stixtwo }  { \RequirePackage [ stixtwo ] { fontsetup } }
+    { times }
+      {
+        \RequirePackage { fontspec }
+        \RequirePackage { unicode-math }
+        \setmainfont { Times~New~Roman }
+        \setmathfont { MTPro2~Math }
+      }
+  }
+  { }
+\ExplSyntaxOff
 
 \RequirePackage{fixdif}
 \RequirePackage{geometry}
 \RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\ExplSyntaxOn
+\bool_if:NT \l__csna_nolabelsep_bool
+  { \captionsetup { labelsep = none } }
+\ExplSyntaxOff
 \RequirePackage{tabularray}
 \RequirePackage{enumitem}
 \RequirePackage{xcolor-material}
@@ -72,7 +99,9 @@
 \UseTblrLibrary{diagbox}
 \setlist{noitemsep}
 
-\makeindex
+\ExplSyntaxOn
+\bool_if:NT \l__csna_index_bool { \makeindex }
+\ExplSyntaxOff
 
 \declaretheorem[style=definition, name=Definition,
       numberwithin=chapter]{definition}
