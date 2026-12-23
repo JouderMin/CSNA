@@ -121,8 +121,8 @@
 \tcolorboxenvironment{example}
       {
             breakable,
-            enhanced,
-            colback=MaterialGrey50,
+            enhanced jigsaw,
+            opacityback=0,
             colframe=MaterialGrey700,
             boxrule=0.5pt,
             arc=1.5pt,
