@@ -11,42 +11,48 @@
 \bool_new:N \l__csna_font_seen_bool
 
 \cs_new_protected:Npn \__csna_select_font:n #1
-  {
-    \bool_if:NTF \l__csna_font_seen_bool
       {
-        \ClassError { CSNABook }
-          { Only~one~font~option~may~be~given }
-          { You~passed~more~than~one~of~concrete,~ncm,~euler,~stixtwo,~times. }
+            \bool_if:NTF \l__csna_font_seen_bool
+                  {
+                        \ClassError {CSNABook}
+                              {Only~one~font~option~may~be~given}
+                              {
+                                    You~passed~more~than~one~of~concrete,~ncm,~
+                                    euler,~stixtwo,~times.
+                              }
+                  }
+                  {
+                        \str_case:nnF {#1}
+                              {
+                                    { concrete } {}
+                                          { ncm } {}
+                                          { euler } {}
+                                          { stixtwo } {}
+                                          { times } {}
+                              }
+                              {
+                                    \ClassError {CSNABook} {Unknown~font~'#1'}
+                                          {
+                                                Use~one~of~concrete,~ncm,~
+                                                euler,~stixtwo,~times.
+                                          }
+                              }
+                        \bool_set_true:N \l__csna_font_seen_bool
+                        \str_set:Nn \l__csna_font_str {#1}
+                  }
       }
-      {
-        \str_case:nnF {#1}
-          {
-            { concrete } { }
-            { ncm }      { }
-            { euler }    { }
-            { stixtwo }  { }
-            { times }    { }
-          }
-          {
-            \ClassError { CSNABook } { Unknown~font~'#1' }
-              { Use~one~of~concrete,~ncm,~euler,~stixtwo,~times. }
-          }
-        \bool_set_true:N \l__csna_font_seen_bool
-        \str_set:Nn \l__csna_font_str {#1}
-      }
-  }
 
 \keys_define:nn { CSNABook }
-  {
-    font       .code:n = { \__csna_select_font:n {#1} },
-    times      .code:n = { \__csna_select_font:n { times } },
-    ncm        .code:n = { \__csna_select_font:n { ncm } },
-    euler      .code:n = { \__csna_select_font:n { euler } },
-    stixtwo    .code:n = { \__csna_select_font:n { stixtwo } },
-    nolabelsep .code:n = { \bool_set_true:N \l__csna_nolabelsep_bool },
-    noindex    .code:n = { \bool_set_false:N \l__csna_index_bool },
-    unknown    .code:n = { \PassOptionsToClass { \l_keys_key_str } { book } },
-  }
+      {
+            font .code:n = { \__csna_select_font:n {#1} },
+            times .code:n = { \__csna_select_font:n { times } },
+            ncm .code:n = { \__csna_select_font:n { ncm } },
+            euler .code:n = { \__csna_select_font:n { euler } },
+            stixtwo .code:n = { \__csna_select_font:n { stixtwo } },
+            nolabelsep .code:n = { \bool_set_true:N \l__csna_nolabelsep_bool },
+            noindex .code:n = { \bool_set_false:N \l__csna_index_bool },
+            unknown .code:n = { \PassOptionsToClass {\l_keys_key_str} {book} },
+      }
 \ProcessKeyOptions
 \ExplSyntaxOff
 
@@ -56,21 +62,22 @@
 
 \ExplSyntaxOn
 \str_case:VnF \l__csna_font_str
-  {
-    { concrete } { \RequirePackage [ concrete ] { fontsetup } }
-    { ncm }      { \RequirePackage [ default ] { fontsetup } }
-    { euler }    { \RequirePackage [ euler ] { fontsetup } }
-    { stixtwo }  { \RequirePackage [ stixtwo ] { fontsetup } }
-    { times }
       {
-        \RequirePackage { fontspec }
-        \RequirePackage { unicode-math }
-        \setmainfont { Times~New~Roman }
-        \setmathfont { MTPro2~Math }
+            { concrete } { \RequirePackage [concrete] {fontsetup} }
+                  { ncm } { \RequirePackage [default] {fontsetup} }
+                  { euler } { \RequirePackage [euler] {fontsetup} }
+                  { stixtwo } { \RequirePackage [stixtwo] {fontsetup} }
+                  { times }
+                  {
+                        \RequirePackage {fontspec}
+                        \RequirePackage {unicode-math}
+                        \setmainfont {Times~New~Roman}
+                        \setmathfont {MTPro2~Math}
+                  }
       }
-  }
-  { }
+      {}
 \ExplSyntaxOff
+\setmonofont{Courier Prime}
 
 \RequirePackage{fixdif}
 \RequirePackage{geometry}
@@ -79,12 +86,14 @@
 \RequirePackage{caption}
 \ExplSyntaxOn
 \bool_if:NT \l__csna_nolabelsep_bool
-  { \captionsetup { labelsep = none } }
+      { \captionsetup {labelsep = none} }
 \ExplSyntaxOff
 \RequirePackage{tabularray}
 \RequirePackage{enumitem}
 \RequirePackage{xcolor-material}
 \RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
 \RequirePackage{physics2}
 \RequirePackage{amsthm}
 \RequirePackage{thmtools}
@@ -100,14 +109,45 @@
 \setlist{noitemsep}
 
 \ExplSyntaxOn
-\bool_if:NT \l__csna_index_bool { \makeindex }
+\bool_if:NT \l__csna_index_bool
+      { \makeindex }
 \ExplSyntaxOff
 
 \declaretheorem[style=definition, name=Definition,
       numberwithin=chapter]{definition}
 \declaretheorem[style=definition, name=Example, numberwithin=chapter]{example}
-\declaretheorem[style=definition, name=Solution, numbered=no]{solution}
 \declaretheorem[style=definition, name=Remark, numbered=no]{remark}
+
+\tcolorboxenvironment{example}
+      {
+            breakable,
+            enhanced,
+            colback=MaterialGrey50,
+            colframe=MaterialGrey700,
+            boxrule=0.5pt,
+            arc=1.5pt,
+            left=8pt,
+            right=8pt,
+            top=8pt,
+            bottom=8pt,
+      }
+
+\newif\ifcsna@inexample
+\AddToHook{env/example/before}{\csna@inexampletrue}
+\AddToHook{env/example/after}{\csna@inexamplefalse}
+\newcommand\solution{%
+      \ifcsna@inexample\else
+            \ClassError{CSNABook}
+                  {\string\solution\space used outside the example environment}
+                  {Put the solution inside the example environment.}%
+      \fi
+      \par\vspace{0.75em}%
+      \noindent{\color{MaterialGrey400}\rule{\linewidth}{0.4pt}}\par
+      \vspace{0.35em}%
+      \noindent\textbf{Solution.}\par
+}
+
+% \tikzset{every path/.style = {line width = 1pt}}
 
 \newcommand\csna@titlea{}
 \newcommand\csna@titleb{}
