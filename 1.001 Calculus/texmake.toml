@@ -9,7 +9,7 @@ default = "release"
 [recipes.release]
 steps = [
   { latex = "xelatex", args = ["-no-pdf"] },
-  { tool = "makeindex" },
+  { tool = "xindy" },
   { latex = "xelatex", args = ["-no-pdf"] },
   { tool = "xdvipdfmx" },
 ]
@@ -17,7 +17,7 @@ steps = [
 [recipes.release_lua]
 steps = [
   { latex = "lualatex"},
-  { tool = "makeindex" },
+  { tool = "xindy" },
   { latex = "lualatex"},
 ]
 
@@ -26,6 +26,6 @@ steps = [
 command = "xdvipdfmx"
 args = ["-q", "-o", "{output}/{main_stem}.pdf", "{output}/{main_stem}.xdv"]
 
-[tools.makeindex]
-command = "makeindex"
-args = ["-q", "-o", "{output}/{main_stem}.ind", "-t", "{output}/{main_stem}.ilg", "{output}/{main_stem}.idx"]
+[tools.xindy]
+command = "xindy"
+args = ["-M", "texindy", "-I", "xelatex", "-C", "utf8", "-L", "english", "-q", "-o", "{output}/{main_stem}.ind", "-t", "{output}/{main_stem}.ilg", "{output}/{main_stem}.idx"]
