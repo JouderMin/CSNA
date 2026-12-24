@@ -18,7 +18,7 @@
                               {Only~one~font~option~may~be~given}
                               {
                                     You~passed~more~than~one~of~concrete,~ncm,~
-                                    euler,~stixtwo,~times.
+                                    euler,~stixtwo.
                               }
                   }
                   {
@@ -28,13 +28,12 @@
                                           { ncm } {}
                                           { euler } {}
                                           { stixtwo } {}
-                                          { times } {}
                               }
                               {
                                     \ClassError {CSNABook} {Unknown~font~'#1'}
                                           {
                                                 Use~one~of~concrete,~ncm,~
-                                                euler,~stixtwo,~times.
+                                                euler,~stixtwo.
                                           }
                               }
                         \bool_set_true:N \l__csna_font_seen_bool
@@ -45,7 +44,6 @@
 \keys_define:nn { CSNABook }
       {
             font .code:n = { \__csna_select_font:n {#1} },
-            times .code:n = { \__csna_select_font:n { times } },
             ncm .code:n = { \__csna_select_font:n { ncm } },
             euler .code:n = { \__csna_select_font:n { euler } },
             stixtwo .code:n = { \__csna_select_font:n { stixtwo } },
@@ -67,13 +65,6 @@
                   { ncm } { \RequirePackage [default] {fontsetup} }
                   { euler } { \RequirePackage [euler] {fontsetup} }
                   { stixtwo } { \RequirePackage [stixtwo] {fontsetup} }
-                  { times }
-                  {
-                        \RequirePackage {fontspec}
-                        \RequirePackage {unicode-math}
-                        \setmainfont {Times~New~Roman}
-                        \setmathfont {MTPro2~Math}
-                  }
       }
       {}
 \ExplSyntaxOff
@@ -141,7 +132,7 @@
                   {\string\solution\space used outside the example environment}
                   {Put the solution inside the example environment.}%
       \fi
-      \par\vspace{0.75em}%
+      \par%
       \noindent{\color{MaterialGrey400}\rule{\linewidth}{0.4pt}}\par
       \vspace{0.35em}%
       \noindent\textbf{Solution.}\par

@@ -44,17 +44,11 @@ one text/math preset; the default is `concrete`.
 | `ncm` | New Computer Modern | New Computer Modern Math | GUST Font License; included in TeX Live |
 | `euler` | CMU Concrete | Euler Math, with TeX Gyre Pagella Math fallback | SIL OFL 1.1 / GUST; included in TeX Live |
 | `stixtwo` | STIX Two Text | STIX Two Math | SIL OFL 1.1; included in TeX Live |
-| `times` | Times New Roman | MTPro2 Math | Commercial; must be installed separately |
 
 Regardless of the preset, **Courier Prime** is used for monospace text. Install
 the Courier Prime family as a system font so that `fontspec` can find it; it is
 not bundled in this repository. Courier Prime is distributed under the SIL Open
 Font License 1.1.
-
-The `times` preset is optional and is not used by the default build. Times New
-Roman and MTPro2 Math are proprietary fonts that are not included in this
-repository; make sure your licenses cover the intended use and distribution of
-PDFs built with this preset.
 
 The title-page logo is loaded from `assets/csna-logo.pdf`, which embeds Inter
 ExtraBold and Inter SemiBold (SIL OFL 1.1). Building a book uses this PDF
@@ -120,7 +114,7 @@ Class options:
 
 | Option | Effect |
 | --- | --- |
-| `concrete`, `ncm`, `euler`, `stixtwo`, `times` | Select a font preset. `font=<preset>` is also accepted. |
+| `concrete`, `ncm`, `euler`, `stixtwo` | Select a font preset. `font=<preset>` is also accepted. |
 | `nolabelsep` | Omit the separator after caption labels. |
 | `noindex` | Do not enable `\makeindex` in the class. |
 
