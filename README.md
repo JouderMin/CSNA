@@ -1,19 +1,69 @@
 # CSNA — Computer Science in New Age
 
-*A LaTeX source repository for the CSNA (Computer Science in New Age) book series.*
+**CSNA** (*Computer Science in New Age*) is a book-series project that presents
+computer science as a complete and walkable landscape of knowledge, for
+everyone willing to understand it. This repository contains the LaTeX sources,
+the shared `CSNABook` document class, and the build configuration for the series.
 
-**CSNA** (*Computer Science in New Age*) is a book-series project that aims to present computer science, in book form, as a complete and walkable landscape of knowledge, for everyone willing to understand it. This repository holds the LaTeX sources and the shared build configuration for all books in the series.
+## Repository layout
+
+```
+.
+├── 1.001 Calculus/          # Single Variable Calculus
+│   ├── chapters/            # Chapter sources
+│   ├── main.tex             # Book entry point
+│   └── texmake.toml         # Book build recipes
+├── assets/                  # Shared artwork (logo SVG and PDF)
+├── common/
+│   ├── AboutCSNA.tex        # Series introduction
+│   └── CSNABook.cls         # Shared LaTeX class
+├── roadmap.md               # Planned books
+└── texmake.toml             # Workspace configuration
+```
+
+There is currently one book in progress: **1.001 Calculus**. See
+[roadmap.md](roadmap.md) for the planned titles.
 
 ## Requirements
 
-- **TeX Live** — provides `xelatex` / `xdvipdfmx`; `lualatex` is an optional recipe.
-- **texmake** 0.1.0 — a Rust build tool; the configuration schema is documented in the first-line comment of the root `texmake.toml`.
-- **Fonts**:
-  - By default the `CSNABook` class uses the `concrete` preset from `fontsetup`; it ships with TeX Live.
-  - `\documentclass[ncm]{CSNABook}` switches to the `fontsetup` default (New Computer Modern).
-  - `\documentclass[times]{CSNABook}` uses Times Ten and MTPro2 Math, which need to be installed on the system:
-    - **Times Ten** (`TimesTen.ttf` / `TimesTenItalic.ttf` / `TimesTenBold.ttf` / `TimesTenBoldItalic.ttf`);
-    - **MTPro2 Math** (`MTPro2Math.otf`).
+- **TeX Live** with `xelatex`, `xdvipdfmx`, and `xindy` available on `PATH`.
+  `lualatex` is optional and used by the alternative `release_lua` recipe.
+- **[texmake](https://github.com/JouderMin/texmake-rs) 0.1.0** — a make-like
+  build tool for LaTeX document projects. This repository uses it to run the
+  step pipelines defined in the workspace and book configurations.
+- **Fonts** — see [Fonts](#fonts) below.
+
+## Fonts
+
+`CSNABook` uses Unicode fonts through `fontspec` and `fontsetup`. Choose at most
+one text/math preset; the default is `concrete`.
+
+| Preset | Text | Math | License and availability |
+| --- | --- | --- | --- |
+| `concrete` (default) | CMU Concrete | Concrete Math | SIL OFL 1.1; included in TeX Live |
+| `ncm` | New Computer Modern | New Computer Modern Math | GUST Font License; included in TeX Live |
+| `euler` | CMU Concrete | Euler Math, with TeX Gyre Pagella Math fallback | SIL OFL 1.1 / GUST; included in TeX Live |
+| `stixtwo` | STIX Two Text | STIX Two Math | SIL OFL 1.1; included in TeX Live |
+| `times` | Times New Roman | MTPro2 Math | Commercial; must be installed separately |
+
+Regardless of the preset, **Courier Prime** is used for monospace text. Install
+the Courier Prime family as a system font so that `fontspec` can find it; it is
+not bundled in this repository. Courier Prime is distributed under the SIL Open
+Font License 1.1.
+
+The `times` preset is optional and is not used by the default build. Times New
+Roman and MTPro2 Math are proprietary fonts that are not included in this
+repository; make sure your licenses cover the intended use and distribution of
+PDFs built with this preset.
+
+The title-page logo is loaded from `assets/csna-logo.pdf`, which embeds Inter
+ExtraBold and Inter SemiBold (SIL OFL 1.1). Building a book uses this PDF
+directly and does not require Inter to be installed. To regenerate the PDF from
+`assets/csna-logo.svg`, install Inter and run:
+
+```sh
+rsvg-convert -f pdf -o assets/csna-logo.pdf assets/csna-logo.svg
+```
 
 ## Building
 
@@ -21,17 +71,82 @@ From the repository root:
 
 ```sh
 texmake build                      # build all members
-texmake -p "1.001 Calculus" build  # build a single book
+texmake -p "1.001 Calculus" build  # build one book
 ```
 
-You can also run `texmake build` inside an individual member directory.
+You can also run `texmake build` inside a book directory. Output goes to that
+book's `build/` directory; the main PDF is `build/main.pdf`.
 
-Output goes to `build/` under the member directory; the main PDF is `build/main.pdf`.
+Two recipes are defined for each book:
+
+| Recipe | Pipeline |
+| --- | --- |
+| `release` (default) | `xelatex` → `xindy` → `xelatex` → `xdvipdfmx` |
+| `release_lua` | `lualatex` → `xindy` → `lualatex` |
+
+Use `-B` to ignore timestamps and force a rebuild, and pass a recipe name to
+select the LuaLaTeX pipeline:
+
+```sh
+texmake -B -p "1.001 Calculus" build
+texmake -B -p "1.001 Calculus" build release_lua
+```
+
+The index is generated by `xindy` using the `texindy` module with LaTeX UTF-8
+input, English sorting, and UTF-8 output. xindy emits alphabetical group
+headings in the index.
+
+## Writing with CSNABook
+
+A book starts with the shared class and sets its title metadata:
+
+```latex
+\documentclass[nolabelsep]{../common/CSNABook}
+
+\csnatitle{Single Variable Calculus}{}
+\csnaserise{CSNA 1.001}
+\csnaversion{First Edition}
+
+\begin{document}
+\maketitle
+\input{../common/AboutCSNA.tex}
+\tableofcontents
+\input{chapters/Chapter 1.tex}
+\printindex
+\end{document}
+```
+
+Class options:
+
+| Option | Effect |
+| --- | --- |
+| `concrete`, `ncm`, `euler`, `stixtwo`, `times` | Select a font preset. `font=<preset>` is also accepted. |
+| `nolabelsep` | Omit the separator after caption labels. |
+| `noindex` | Do not enable `\makeindex` in the class. |
+
+Other options are passed to the `book` class.
+
+Examples are numbered within each chapter and typeset in a breakable framed
+box. Put the solution inside the same `example` environment after `\solution`:
+
+```latex
+\begin{example}
+      State the problem here.
+      \solution
+      Write the solution here.
+\end{example}
+```
+
+`\solution` inserts a divider and a bold “Solution.” heading. It must be used
+inside an `example`; using it elsewhere raises a class error. The class also
+provides numbered `definition` environments and unnumbered `remark`
+environments. Use `\index{term}` to add index entries and `\printindex` to
+typeset the generated index.
 
 ## License
 
-The series is released under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International** license (CC BY-NC-SA 4.0). See the [LICENSE](LICENSE) file for the terms, or visit <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
-
-## Status
-
-The series is still being built up. There is currently one book, `1.001 Calculus`; further books will be added in the same structure.
+The series is released under the **Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International** license
+(CC BY-NC-SA 4.0). See [LICENSE](LICENSE) for the full terms, or visit
+<https://creativecommons.org/licenses/by-nc-sa/4.0/>. Third-party fonts remain
+under their own licenses.
