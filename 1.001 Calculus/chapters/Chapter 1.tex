@@ -560,9 +560,209 @@ and so on.
 
 \subsection{Monotonicity}
 
+\begin{definition}[Monotonicity]
+    Let $D$ be the domain of $f$, and suppose $X \subseteq D$. The function $f$
+    is called:
+    \begin{itemize}
+        \item \emph{strictly increasing}\index{strictly increasing} on $X$ if
+              $f(x_1) < f(x_2)$ for all $x_1, x_2 \in X$ with $x_1 < x_2$;
+        \item \emph{strictly decreasing}\index{strictly decreasing} on $X$ if
+              $f(x_1) > f(x_2)$ for all $x_1, x_2 \in X$ with $x_1 < x_2$;
+        \item \emph{increasing}\index{increasing} (or
+              \emph{nondecreasing}\index{nondecreasing}) on $X$ if
+              $f(x_1) \leq f(x_2)$ for all $x_1, x_2 \in X$ with $x_1 < x_2$;
+        \item \emph{decreasing}\index{decreasing} (or
+              \emph{nonincreasing}\index{nonincreasing}) on $X$ if
+              $f(x_1) \geq f(x_2)$ for all $x_1, x_2 \in X$ with $x_1 < x_2$.
+    \end{itemize}
+    A function that is either increasing or decreasing on $X$ is said to be
+    \emph{monotonic}\index{monotonic} on $X$. If it is either strictly
+    increasing or strictly decreasing, it is said to be \emph{strictly
+    monotonic}\index{strictly monotonic} on $X$.
+\end{definition}
+
+\begin{example}
+    Prove that $f(x) = 2x + 1$ is strictly increasing on $\mathbb R$.
+    \solution
+    Let $x_1, x_2 \in \mathbb R$ with $x_1 < x_2$. Then $x_2 - x_1 > 0$, so
+    \begin{equation*}
+        f(x_2) - f(x_1) = (2x_2 + 1) - (2x_1 + 1) = 2(x_2 - x_1) > 0.
+    \end{equation*}
+    Hence $f(x_1) < f(x_2)$. Since this holds for every $x_1, x_2 \in \mathbb R$
+    with $x_1 < x_2$, $f$ is strictly increasing on $\mathbb R$.
+\end{example}
+
+\begin{example}
+    Prove that $f(x) = x^2$ is strictly increasing on $[0,\infty)$ and strictly
+    decreasing on $(-\infty,0]$, but is not monotonic on $\mathbb R$.
+    \solution
+    For $x_1, x_2 \in \mathbb R$ with $x_1 < x_2$, we have
+    \begin{equation*}
+        f(x_2) - f(x_1) = x_2^2 - x_1^2 = (x_2 - x_1)(x_2 + x_1).
+    \end{equation*}
+    If $x_1, x_2 \in [0,\infty)$, then $x_2 - x_1 > 0$ and $x_2 + x_1 > 0$, so
+    $f(x_2) - f(x_1) > 0$. Hence $f(x_1) < f(x_2)$, and $f$ is strictly
+    increasing on $[0,\infty)$.
+
+    If $x_1, x_2 \in (-\infty,0]$, then $x_2 - x_1 > 0$ and $x_2 + x_1 < 0$, so
+    $f(x_2) - f(x_1) < 0$. Hence $f(x_1) > f(x_2)$, and $f$ is strictly
+    decreasing on $(-\infty,0]$.
+
+    Finally, $f$ is not monotonic on $\mathbb R$. Indeed, $-1 < 0$ but
+    $f(-1) = 1 > 0 = f(0)$, so $f$ is not increasing on $\mathbb R$. Also,
+    $0 < 1$ but $f(0) = 0 < 1 = f(1)$, so $f$ is not decreasing on $\mathbb R$.
+\end{example}
+
 \subsection{Parity}
 
+\begin{definition}[Parity]
+    Let $D$ be the domain of $f$. Suppose that $D$ is symmetric about the
+    origin, meaning that $x \in D$ implies $-x \in D$.
+    \begin{itemize}
+        \item If $f(-x) = f(x)$ for all $x \in D$, then $f$ is an \emph{even
+              function}\index{even function}.
+        \item If $f(-x) = -f(x)$ for all $x \in D$, then $f$ is an \emph{odd
+              function}\index{odd function}.
+        \item If neither identity holds for all $x \in D$, then $f$ is neither
+              even nor odd.
+    \end{itemize}
+\end{definition}
+
+Geometrically, the graph of an even function is symmetric about the $y$-axis,
+while the graph of an odd function is symmetric about the origin.
+
+For example, the functions $f(x) = x^2$ and $g(x) = x^3$ both have domain
+$\mathbb R$. Since
+\begin{equation*}
+    f(-x) = (-x)^2 = x^2 = f(x), \qquad g(-x) = (-x)^3 = -x^3 = -g(x),
+\end{equation*}
+$f$ is even and its graph is symmetric about the $y$-axis, while $g$ is odd and
+its graph is symmetric about the origin. Their graphs are shown in
+Figure~\ref{fig:parity-graphs}.
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.95]
+        \draw[->] (-2.2,0) -- (2.2,0) node[below] {$x$};
+        \draw[->] (0,-0.6) -- (0,4.4) node[left] {$y$};
+        \draw[very thick, domain=-2:2, samples=60] plot (\x, {\x*\x});
+        \node[below left] at (0,0) {$O$};
+        \node at (1,3.5) {$y = x^2$};
+    \end{tikzpicture}
+    \hspace{2em}
+    \begin{tikzpicture}[scale=0.625]
+        \draw[->] (-1.8,0) -- (1.8,0) node[below] {$x$};
+        \draw[->] (0,-3.8) -- (0,3.8) node[left] {$y$};
+        \draw[very thick, domain=-1.5:1.5, samples=60] plot (\x, {\x*\x*\x});
+        \node[below left] at (0,0) {$O$};
+        \node at (-0.9,2.7) {$y = x^3$};
+    \end{tikzpicture}
+    \par
+    \captionsetup{hypcap=false}
+    \captionof{figure}{}
+    \label{fig:parity-graphs}
+\end{center}
+
+\begin{example}
+    Determine whether each of the following functions is even, odd, or neither:
+    \begin{enumerate}
+        \item $h(x) = x^2 + x$ on $\mathbb R$;
+        \item $p(x) = |x|$ on $\mathbb R$;
+        \item $q(x) = x/(x^2 + 1)$ on $\mathbb R$.
+    \end{enumerate}
+    \solution
+    \begin{enumerate}
+        \item We have $h(1) = 2$ and $h(-1) = 0$. Since $h(-1) \neq h(1)$, $h$
+              is not even. Since $h(-1) \neq -h(1)$, $h$ is not odd. Hence $h$
+              is neither even nor odd.
+        \item Since $p(-x) = | - x| = |x| = p(x)$, $p$ is even.
+        \item The domain is $\mathbb R$ because $x^2 + 1 > 0$ for all $x$. Then
+              $q(-x) = (-x)/((-x)^2 + 1) = -x/(x^2 + 1) = -q(x)$, so $q$ is odd.
+    \end{enumerate}
+\end{example}
+
+\begin{example}
+    Discuss the parity of $z(x) = 0$ on $\mathbb R$ and $s(x) = \sqrt{x}$ on
+    $[0,\infty)$.
+    \solution
+    The domain of $z$ is $\mathbb R$, which is symmetric about the origin. Since
+    $z(-x) = 0 = z(x)$ and $z(-x) = 0 = -z(x)$ for every $x \in \mathbb R$, $z$
+    is both even and odd.
+
+    The domain of $s$ is $[0,\infty)$. Since $1 \in [0,\infty)$ but
+    $-1 \notin [0,\infty)$, this domain is not symmetric about the origin.
+    Therefore, parity is not defined for $s$ on this domain, and $s$ cannot be
+    classified as either even or odd.
+\end{example}
+
 \subsection{Periodicity}
+
+\begin{definition}[Periodicity]
+    Let $D$ be the domain of $f$. If there exists a positive number $T$ such
+    that $x + T,x - T \in D$ and $f(x + T) = f(x)$ for every $x \in D$, then $f$
+    is \emph{periodic}\index{periodic function}, and $T$ is a
+    \emph{period}\index{period} of $f$. If there is a smallest positive period
+    $T_0$, then $T_0$ is called the \emph{fundamental
+    period}\index{fundamental period} of $f$.
+\end{definition}
+
+A period corresponds to a horizontal translation that maps the graph of $f$ onto
+itself.
+
+\begin{example}
+    Prove that $f(x) = \sin x$ has period $2\uppi$, and that $g(x) = \tan x$ has
+    period $\uppi$.
+    \solution
+    The domain of $f$ is $\mathbb R$. For every $x \in \mathbb R$, both
+    $x + 2\uppi$ and $x - 2\uppi$ belong to $\mathbb R$, and
+    \begin{equation*}
+        f(x + 2\uppi) = \sin(x + 2\uppi) = \sin x = f(x).
+    \end{equation*}
+    Hence $2\uppi$ is a period of $f$. Its fundamental period is $2\uppi$.
+
+    The domain of $g$ is
+    \begin{equation*}
+        D = \{x \in \mathbb R : x \neq \uppi / 2 + k\uppi,\ k \in \mathbb Z\}.
+    \end{equation*}
+    Adding or subtracting $\uppi$ preserves $D$. For every $x \in D$,
+    \begin{equation*}
+        g(x + \uppi) = \frac{\sin(x + \uppi)}{\cos(x + \uppi)}
+                     = \frac{-\sin x}{-\cos x}
+                     = \tan x
+                     = g(x).
+    \end{equation*}
+    Hence $\uppi$ is a period of $g$. Its fundamental period is $\uppi$.
+\end{example}
+
+\begin{example}
+    Discuss the periods of
+    \begin{equation*}
+        z(x) = 0,\qquad D(x)
+             = \begin{cases}
+                   1, & x \in \mathbb Q,    \\
+                   0, & x \notin \mathbb Q,
+               \end{cases}
+        \qquad s(x) = x^2.
+    \end{equation*}
+    \solution
+    The domain of $z$ is $\mathbb R$. For every positive number $T$,
+    $z(x + T) = 0 = z(x)$ for all $x \in \mathbb R$, so every positive number is
+    a period of $z$. Since positive real numbers have no smallest element, $z$
+    has no fundamental period.
+
+    For the Dirichlet function $D$, every positive rational number is a period:
+    if $T \in \mathbb Q$, then $x + T$ is rational exactly when $x$ is rational,
+    so $D(x + T) = D(x)$ for every $x \in \mathbb R$. Given any positive real
+    number $P$, there exists a positive rational number $T < P$. Thus $T$ is a
+    period smaller than $P$, so no smallest positive period exists. Therefore,
+    $D$ has no fundamental period.
+
+    Suppose $s(x) = x^2$ has a positive period $T$. Taking $x = 0$ in
+    $s(x + T) = s(x)$ gives
+    \begin{equation*}
+        T^2 = s(T) = s(0) = 0,
+    \end{equation*}
+    contradicting $T > 0$. Therefore, $s$ is not periodic.
+\end{example}
 
 \section{Inverse functions}
 
