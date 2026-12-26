@@ -4,14 +4,14 @@ Calculus is the study of functions: what they are, how they behave, and how they
 combine. This chapter lays that foundation, and covers the following topics:
 
 \begin{itemize}
-      \item mappings and functions: domain, codomain, and range;
-      \item properties of functions: boundedness, monotonicity, parity, and
-            periodicity;
-      \item inverse functions;
-      \item composition of functions;
-      \item basic elementary functions;
-      \item trigonometry: angles in radians, trigonometric functions, and
-            trigonometric identities.
+    \item mappings and functions: domain, codomain, and range;
+    \item properties of functions: boundedness, monotonicity, parity, and
+          periodicity;
+    \item inverse functions;
+    \item composition of functions;
+    \item basic elementary functions;
+    \item trigonometry: angles in radians, trigonometric functions, and
+          trigonometric identities.
 \end{itemize}
 
 \section{Mappings and functions}
@@ -19,124 +19,120 @@ combine. This chapter lays that foundation, and covers the following topics:
 \subsection{Mappings}
 
 \begin{definition}[Mapping]
-      A \emph{mapping} $f$ from a set $X$ to a set $Y$ is a rule that assigns to
-      every element $x$ of $X$ exactly one element $y$ of $Y$, written
-      \begin{equation*}
-            f \colon X \to Y.
-      \end{equation*}
-      We call $X$ the \emph{domain}\index{domain} of $f$, written $D_f$, $Y$ the
-      \emph{codomain}\index{codomain} of $f$, written $C_f$, and the set of
-      values actually taken,
-      \begin{equation*}
-            R_f = f(X) = \{\, f(x) : x \in X \,\},
-      \end{equation*}
-      the \emph{range}\index{range} of $f$. If $y = f(x)$, we call $x$ a
-      \emph{preimage}\index{preimage} of $y$ under $f$, and $y$ the
-      \emph{image}\index{image} of $x$ under $f$.
+    A \emph{mapping} $f$ from a set $X$ to a set $Y$ is a rule that assigns to
+    every element $x$ of $X$ exactly one element $y$ of $Y$, written
+    \begin{equation*}
+        f \colon X \to Y.
+    \end{equation*}
+    We call $X$ the \emph{domain}\index{domain} of $f$, written $D_f$, $Y$ the
+    \emph{codomain}\index{codomain} of $f$, written $C_f$, and the set of values
+    actually taken,
+    \begin{equation*}
+        R_f = f(X) = \{\, f(x) : x \in X \,\},
+    \end{equation*}
+    the \emph{range}\index{range} of $f$. If $y = f(x)$, we call $x$ a
+    \emph{preimage}\index{preimage} of $y$ under $f$, and $y$ the
+    \emph{image}\index{image} of $x$ under $f$.
 \end{definition}
 
 We should notice that:
 \begin{enumerate}
-      \item For mapping $f$, $R_f \subseteq C_f$;
-      \item Given $y = f(x)$, the image $y$ of a given $x$ is always unique,
-            whereas a given $y$ may have more than one preimage.
+    \item For mapping $f$, $R_f \subseteq C_f$;
+    \item Given $y = f(x)$, the image $y$ of a given $x$ is always unique,
+          whereas a given $y$ may have more than one preimage.
 \end{enumerate}
 
 \begin{example}
-      Consider the following situations:
-      \begin{enumerate}
-            \item Each student in the class is assigned exactly one student
-                  number.
-            \item The rule $x \mapsto x^2$ sends every real number to a single
-                  real number.
-            \item The rule $x \mapsto 1/x$ applies to every real number except
-                  $0$.
-            \item The rule $x \mapsto \pm\sqrt{x}$ assigns two values to every
-                  positive $x$.
-            \item Every ASCII character is assigned exactly one code.
-            \item Every string is sent to exactly one hash bucket.
-            \item The constant rule $x \mapsto c$ forgets the input entirely,
-                  and the identity rule $x \mapsto x$ preserves it entirely.
-      \end{enumerate}
-      Determine whether each describes a mapping. If it is a mapping, state its
-      domain, codomain, and range.
-      \solution
-      \begin{enumerate}
-            \item This is a mapping with domain the set of students in the
-                  class, codomain the set of valid student numbers, and range
-                  the set of student numbers assigned to these students.
-            \item This is a mapping with domain $\mathbb R$, codomain
-                  $\mathbb R$, and range $[0,\infty)$.
-            \item This is a mapping with domain $\mathbb R \setminus \{0\}$,
-                  codomain $\mathbb R$, and range $\mathbb R \setminus \{0\}$.
-            \item This is not a mapping, since a positive $x$ is assigned two
-                  distinct outputs, violating the requirement that each input
-                  has exactly one output.
-            \item This is a mapping with domain the set of ASCII characters,
-                  codomain the set of all ASCII codes, and range the set of
-                  codes corresponding to these ASCII characters.
-            \item This is a mapping with domain the set of all input strings,
-                  codomain the set of all hash buckets, and range the set of
-                  buckets containing at least one string.
-            \item The constant rule $x \mapsto c$ on a set $X$ is a mapping with
-                  domain $X$, codomain any set containing $c$, and range
-                  $\{c\}$; the identity rule $x \mapsto x$ on a set $X$ is a
-                  mapping with domain $X$, codomain $X$, and range $X$.
-      \end{enumerate}
+    Consider the following situations:
+    \begin{enumerate}
+        \item Each student in the class is assigned exactly one student number.
+        \item The rule $x \mapsto x^2$ sends every real number to a single real
+              number.
+        \item The rule $x \mapsto 1/x$ applies to every real number except $0$.
+        \item The rule $x \mapsto \pm\sqrt{x}$ assigns two values to every
+              positive $x$.
+        \item Every ASCII character is assigned exactly one code.
+        \item Every string is sent to exactly one hash bucket.
+        \item The constant rule $x \mapsto c$ forgets the input entirely, and
+              the identity rule $x \mapsto x$ preserves it entirely.
+    \end{enumerate}
+    Determine whether each describes a mapping. If it is a mapping, state its
+    domain, codomain, and range.
+    \solution
+    \begin{enumerate}
+        \item This is a mapping with domain the set of students in the class,
+              codomain the set of valid student numbers, and range the set of
+              student numbers assigned to these students.
+        \item This is a mapping with domain $\mathbb R$, codomain $\mathbb R$,
+              and range $[0,\infty)$.
+        \item This is a mapping with domain $\mathbb R \setminus \{0\}$,
+              codomain $\mathbb R$, and range $\mathbb R \setminus \{0\}$.
+        \item This is not a mapping, since a positive $x$ is assigned two
+              distinct outputs, violating the requirement that each input has
+              exactly one output.
+        \item This is a mapping with domain the set of ASCII characters,
+              codomain the set of all ASCII codes, and range the set of codes
+              corresponding to these ASCII characters.
+        \item This is a mapping with domain the set of all input strings,
+              codomain the set of all hash buckets, and range the set of buckets
+              containing at least one string.
+        \item The constant rule $x \mapsto c$ on a set $X$ is a mapping with
+              domain $X$, codomain any set containing $c$, and range $\{c\}$;
+              the identity rule $x \mapsto x$ on a set $X$ is a mapping with
+              domain $X$, codomain $X$, and range $X$.
+    \end{enumerate}
 \end{example}
 
 \begin{definition}[Injective, surjective and bijective]
-      Let $f \colon A \to B$ be a mapping. It is
-      \emph{injective}\index{injective}\footnote{An injective mapping is also
-      called one-to-one.} if distinct elements of $A$ always have distinct
-      images: $f(a_1) = f(a_2)$ forces $a_1 = a_2$. It is
-      \emph{surjective}\index{surjective}\footnote{A surjective mapping is also
-      said to map $A$ onto $B$.} if every element of $B$ is actually taken, that
-      is, $f(A) = B$. It is \emph{bijective}\index{bijective}\footnote{A
-      bijective mapping is also called a one-to-one correspondence.} if it is
-      both injective and surjective: then each element of $A$ pairs with exactly
-      one element of $B$, and each element of $B$ with exactly one element of
-      $A$.
+    Let $f \colon A \to B$ be a mapping. It is
+    \emph{injective}\index{injective}\footnote{An injective mapping is also
+    called one-to-one.} if distinct elements of $A$ always have distinct images:
+    $f(a_1) = f(a_2)$ forces $a_1 = a_2$. It is
+    \emph{surjective}\index{surjective}\footnote{A surjective mapping is also
+    said to map $A$ onto $B$.} if every element of $B$ is actually taken, that
+    is, $f(A) = B$. It is \emph{bijective}\index{bijective}\footnote{A bijective
+    mapping is also called a one-to-one correspondence.} if it is both injective
+    and surjective: then each element of $A$ pairs with exactly one element of
+    $B$, and each element of $B$ with exactly one element of $A$.
 \end{definition}
 
 \begin{example}
-      Consider the following mappings:
-      \begin{enumerate}
-            \item $f \colon \{1, 2\} \to \{2, 3, 4\},\ x \mapsto 2x$;
-            \item $f \colon \{1, 2\} \to \{1, 4\},\ x \mapsto x^2$;
-            \item $f \colon \{-1, 1\} \to \{1\},\ x \mapsto |x|$;
-            \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto e^{x}$;
-            \item $f \colon \mathbb R \to [0,\infty),\ x \mapsto x^2$;
-            \item $f \colon [0,\infty) \to [0,\infty),\ x \mapsto x^2$;
-            \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto x^3$;
-            \item $f \colon \{1,2,3,4\} \to \{a,b,c\}$ defined by
-                  $f(1) = a,\ f(2) = b,\ f(3) = a,\ f(4) = c$;
-            \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto x^2 + 1$.
-      \end{enumerate}
-      Determine whether each mapping is injective, surjective or bijective.
-      \solution
-      \begin{enumerate}
-            \item This mapping is injective, since $f(1) = 2$ and $f(2) = 4$ are
-                  distinct; it is not surjective because $3$ in the codomain has
-                  no preimage, hence not bijective.
-            \item This mapping is injective and surjective, so it is bijective.
-            \item This mapping is not injective, since $f(-1) = f(1) = 1$; it is
-                  surjective, hence not bijective.
-            \item This mapping is injective, since $e^{x_1} = e^{x_2}$ implies
-                  $x_1 = x_2$; it is not surjective because negative real
-                  numbers have no preimage, hence not bijective.
-            \item This mapping is surjective, as every non-negative real number
-                  can be written as a square; it is not injective because
-                  $f(-x) = f(x)$, hence not bijective.
-            \item This mapping is injective and surjective, so it is bijective.
-            \item This mapping is injective and surjective, so it is bijective.
-            \item This mapping is surjective, since $a,b,c$ all appear as
-                  images; it is not injective because $f(1) = f(3) = a$, hence
-                  not bijective.
-            \item This mapping is not injective, since $f(-x) = f(x)$; it is not
-                  surjective because no real number maps to a value less than
-                  $1$, hence not bijective.
-      \end{enumerate}
+    Consider the following mappings:
+    \begin{enumerate}
+        \item $f \colon \{1, 2\} \to \{2, 3, 4\},\ x \mapsto 2x$;
+        \item $f \colon \{1, 2\} \to \{1, 4\},\ x \mapsto x^2$;
+        \item $f \colon \{-1, 1\} \to \{1\},\ x \mapsto |x|$;
+        \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto e^{x}$;
+        \item $f \colon \mathbb R \to [0,\infty),\ x \mapsto x^2$;
+        \item $f \colon [0,\infty) \to [0,\infty),\ x \mapsto x^2$;
+        \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto x^3$;
+        \item $f \colon \{1,2,3,4\} \to \{a,b,c\}$ defined by
+              $f(1) = a,\ f(2) = b,\ f(3) = a,\ f(4) = c$;
+        \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto x^2 + 1$.
+    \end{enumerate}
+    Determine whether each mapping is injective, surjective or bijective.
+    \solution
+    \begin{enumerate}
+        \item This mapping is injective, since $f(1) = 2$ and $f(2) = 4$ are
+              distinct; it is not surjective because $3$ in the codomain has no
+              preimage, hence not bijective.
+        \item This mapping is injective and surjective, so it is bijective.
+        \item This mapping is not injective, since $f(-1) = f(1) = 1$; it is
+              surjective, hence not bijective.
+        \item This mapping is injective, since $e^{x_1} = e^{x_2}$ implies
+              $x_1 = x_2$; it is not surjective because negative real numbers
+              have no preimage, hence not bijective.
+        \item This mapping is surjective, as every non-negative real number can
+              be written as a square; it is not injective because
+              $f(-x) = f(x)$, hence not bijective.
+        \item This mapping is injective and surjective, so it is bijective.
+        \item This mapping is injective and surjective, so it is bijective.
+        \item This mapping is surjective, since $a,b,c$ all appear as images; it
+              is not injective because $f(1) = f(3) = a$, hence not bijective.
+        \item This mapping is not injective, since $f(-x) = f(x)$; it is not
+              surjective because no real number maps to a value less than $1$,
+              hence not bijective.
+    \end{enumerate}
 \end{example}
 
 \subsection{Function}
@@ -147,325 +143,319 @@ reserve the word “function” for the case where the domain and codomain are
 subsets of $\mathbb R$.}.
 
 \begin{definition}[Function]
-      Let $D \subseteq \mathbb{R}$. A mapping $f \colon D \to \mathbb{R}$ is
-      called a \emph{function}\index{function} defined on $D$, written
-      \begin{equation*}
-            y = f(x),\quad x \in D.
-      \end{equation*}
-      Here $x$ is called the \emph{independent
-      variable}\index{independent variable}, $y$ the \emph{dependent
-      variable}\index{dependent variable}, and $D$ the
-      \emph{domain}\index{domain}, written $D_f = D$. The set
-      \begin{equation*}
-            R_f = \{f(x) : x \in D_f\}
-      \end{equation*}
-      is called the \emph{range}\index{range} of the function $f$.
+    Let $D \subseteq \mathbb{R}$. A mapping $f \colon D \to \mathbb{R}$ is
+    called a \emph{function}\index{function} defined on $D$, written
+    \begin{equation*}
+        y = f(x),\quad x \in D.
+    \end{equation*}
+    Here $x$ is called the \emph{independent
+    variable}\index{independent variable}, $y$ the \emph{dependent
+    variable}\index{dependent variable}, and $D$ the
+    \emph{domain}\index{domain}, written $D_f = D$. The set
+    \begin{equation*}
+        R_f = \{f(x) : x \in D_f\}
+    \end{equation*}
+    is called the \emph{range}\index{range} of the function $f$.
 \end{definition}
 
 The symbol denoting a function may be chosen freely. Besides the common symbol
 $f$, we may also use other Latin or Greek letters such as $g$, $F$, $\varphi$
 and so on. Accordingly, the function may be written as
 \begin{equation*}
-      y = g(x),\quad y = F(x),\quad y = \varphi(x),
+    y = g(x),\quad y = F(x),\quad y = \varphi(x),
 \end{equation*}
 and so on.
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = 2.
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. The output is always $2$, so the range is
-                  $\{2\}$. The graph is the horizontal line $y = 2$, shown in
-                  Figure~\ref{fig:constant}.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.6]
-                        \draw[->] (-3.2,0) -- (3.2,0) node[below] {$x$};
-                        \draw[->] (0,-1) -- (0,3) node[left] {$y$};
-                        \draw[very thick] (-3,2) -- (3,2);
-                        \node[above right] at (0.9,2) {$y = 2$};
-                        \node[below left] at (0,0) {$O$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:constant}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = 2.
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. The output is always $2$, so the range is $\{2\}$. The
+            graph is the horizontal line $y = 2$, shown in
+            Figure~\ref{fig:constant}.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.6]
+                \draw[->] (-3.2,0) -- (3.2,0) node[below] {$x$};
+                \draw[->] (0,-1) -- (0,3) node[left] {$y$};
+                \draw[very thick] (-3,2) -- (3,2);
+                \node[above right] at (0.9,2) {$y = 2$};
+                \node[below left] at (0,0) {$O$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:constant}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = 2x - 1.
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. As $x$ ranges over $\mathbb R$, so does $2x - 1$,
-                  hence the range is $\mathbb R$. The graph is the line
-                  $y = 2x - 1$, passing through $(0,-1)$ and $(1/2, 0)$, shown
-                  in Figure~\ref{fig:linear}.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.75]
-                        \draw[->] (-1,0) -- (3,0) node[below] {$x$};
-                        \draw[->] (0,-2.3) -- (0,2.3) node[left] {$y$};
-                        \draw[very thick, domain=-0.6:1.6, samples=2]
-                              plot (\x, {2*\x - 1});
-                        \node[right] at (1.5,1.5) {$y = 2x - 1$};
-                        \node[below left] at (0,0) {$O$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:linear}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = 2x - 1.
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. As $x$ ranges over $\mathbb R$, so does $2x - 1$, hence
+            the range is $\mathbb R$. The graph is the line $y = 2x - 1$,
+            passing through $(0,-1)$ and $(1/2, 0)$, shown in
+            Figure~\ref{fig:linear}.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.75]
+                \draw[->] (-1,0) -- (3,0) node[below] {$x$};
+                \draw[->] (0,-2.3) -- (0,2.3) node[left] {$y$};
+                \draw[very thick, domain=-0.6:1.6, samples=2]
+                    plot (\x, {2*\x - 1});
+                \node[right] at (1.5,1.5) {$y = 2x - 1$};
+                \node[below left] at (0,0) {$O$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:linear}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = x^2.
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. Since $x^2 \geq 0$ for all $x$, and every
-                  non-negative number is the square of its own square root, the
-                  range is $[0,\infty)$. The graph is the parabola $y = x^2$
-                  with vertex at the origin, shown in Figure~\ref{fig:square}.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.75]
-                        \draw[->] (-2.2,0) -- (2.2,0) node[below] {$x$};
-                        \draw[->] (0,-1) -- (0,4.4) node[left] {$y$};
-                        \draw[very thick, domain=-2:2, samples=60]
-                              plot (\x, {\x*\x});
-                        \node[below left] at (0,0) {$O$};
-                        \node at (1,3.5) {$y = x^2$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:square}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = x^2.
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. Since $x^2 \geq 0$ for all $x$, and every non-negative
+            number is the square of its own square root, the range is
+            $[0,\infty)$. The graph is the parabola $y = x^2$ with vertex at the
+            origin, shown in Figure~\ref{fig:square}.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.75]
+                \draw[->] (-2.2,0) -- (2.2,0) node[below] {$x$};
+                \draw[->] (0,-1) -- (0,4.4) node[left] {$y$};
+                \draw[very thick, domain=-2:2, samples=60] plot (\x, {\x*\x});
+                \node[below left] at (0,0) {$O$};
+                \node at (1,3.5) {$y = x^2$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:square}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = |x|
-                 = \begin{cases}
-                         -x & \text{if}\ x < 0,   \\
-                         x  & \text{if}\ x \geq 0
-                   \end{cases}
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. Since $|x| \geq 0$ for all $x$, and every
-                  non-negative number equals its own absolute value, the range
-                  is $[0,\infty)$. The graph is a V-shape with vertex at the
-                  origin, shown in Figure~\ref{fig:absolute}: the line $y = -x$
-                  for $x < 0$ and the line $y = x$ for $x \geq 0$.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=1.0]
-                        \draw[->] (-2.2,0) -- (2.2,0) node[below] {$x$};
-                        \draw[->] (0,-0.4) -- (0,2.6) node[left] {$y$};
-                        \draw[very thick] (-2,2) -- (0,0) -- (2,2);
-                        \node[below left] at (0,0) {$O$};
-                        \node at (1,2) {$y = |x|$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:absolute}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = |x|
+             = \begin{cases}
+                   -x & \text{if}\ x < 0,   \\
+                   x  & \text{if}\ x \geq 0
+               \end{cases}
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. Since $|x| \geq 0$ for all $x$, and every non-negative
+            number equals its own absolute value, the range is $[0,\infty)$. The
+            graph is a V-shape with vertex at the origin, shown in
+            Figure~\ref{fig:absolute}: the line $y = -x$ for $x < 0$ and the
+            line $y = x$ for $x \geq 0$.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=1.0]
+                \draw[->] (-2.2,0) -- (2.2,0) node[below] {$x$};
+                \draw[->] (0,-0.4) -- (0,2.6) node[left] {$y$};
+                \draw[very thick] (-2,2) -- (0,0) -- (2,2);
+                \node[below left] at (0,0) {$O$};
+                \node at (1,2) {$y = |x|$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:absolute}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = \mathop{\text{sgn}} x
-                 = \begin{cases}
-                         -1 & \text{if}\ x < 0, \\
-                         0  & \text{if}\ x = 0, \\
-                         1  & \text{if}\ x > 0
-                   \end{cases}
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. The only possible outputs are $-1$, $0$ and $1$,
-                  so the range is $\{-1, 0, 1\}$. The graph, shown in
-                  Figure~\ref{fig:sign}, consists of the horizontal half-line
-                  $y = -1$ for $x < 0$ (open at $x = 0$), the isolated point
-                  $(0,0)$, and the horizontal half-line $y = 1$ for $x > 0$
-                  (open at $x = 0$).
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.95]
-                        \draw[->] (-2.5,0) -- (2.5,0) node[below] {$x$};
-                        \draw[->] (0,-1.6) -- (0,1.8) node[left] {$y$};
-                        \draw[very thick] (-2.2,-1) -- (0,-1);
-                        \draw[fill=white, very thick] (0,-1) circle (3pt);
-                        \fill (0,0) circle (3pt);
-                        \draw[very thick] (0,1) -- (2.2,1);
-                        \draw[fill=white, very thick] (0,1) circle (3pt);
-                        \node[left] at (0,1) {$1$};
-                        \node[right] at (0,-1) {$-1$};
-                        \node at (-1.5,1) {$y = \mathop{\text{sgn}} x$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:sign}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = \mathop{\text{sgn}} x
+             = \begin{cases}
+                   -1 & \text{if}\ x < 0, \\
+                   0  & \text{if}\ x = 0, \\
+                   1  & \text{if}\ x > 0
+               \end{cases}
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. The only possible outputs are $-1$, $0$ and $1$, so the
+            range is $\{-1, 0, 1\}$. The graph, shown in Figure~\ref{fig:sign},
+            consists of the horizontal half-line $y = -1$ for $x < 0$ (open at
+            $x = 0$), the isolated point $(0,0)$, and the horizontal half-line
+            $y = 1$ for $x > 0$ (open at $x = 0$).
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.95]
+                \draw[->] (-2.5,0) -- (2.5,0) node[below] {$x$};
+                \draw[->] (0,-1.6) -- (0,1.8) node[left] {$y$};
+                \draw[very thick] (-2.2,-1) -- (0,-1);
+                \draw[fill=white, very thick] (0,-1) circle (3pt);
+                \fill (0,0) circle (3pt);
+                \draw[very thick] (0,1) -- (2.2,1);
+                \draw[fill=white, very thick] (0,1) circle (3pt);
+                \node[left] at (0,1) {$1$};
+                \node[right] at (0,-1) {$-1$};
+                \node at (-1.5,1) {$y = \mathop{\text{sgn}} x$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:sign}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Sketch the graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = \begin{cases}
-                         2\sqrt{x} & \text{if}\ 0 \leq x \leq 1, \\
-                         1 + x     & \text{if}\ x > 1
-                   \end{cases}
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The first branch is defined on $[0,1]$ and takes values in
-                  $[0,2]$, with $f(1) = 2$. The second branch is defined on
-                  $(1,\infty)$ and takes values in $(2,\infty)$. Hence the
-                  domain is $[0,\infty)$, and the range is
-                  $[0,2] \cup (2,\infty) = [0,\infty)$. The graph is the curve
-                  $y = 2\sqrt x$ on $[0,1]$, continued by the line $y = 1 + x$
-                  for $x > 1$; the two pieces meet at $(1,2)$. The sketch is
-                  shown in Figure~\ref{fig:piecewise}.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.9]
-                        \draw[->] (-0.4,0) -- (3.2,0) node[below] {$x$};
-                        \draw[->] (0,-0.4) -- (0,4.4) node[left] {$y$};
-                        \draw[very thick, domain=0:1, samples=50]
-                              plot (\x, {2*sqrt(\x)});
-                        \draw[very thick, domain=1:3, samples=2]
-                              plot (\x, {1 + \x});
-                        \draw[dashed] (1,2) -- (1,0);
-                        \node[below] at (1,0) {$1$};
-                        \node at (1.2,1) {$y = 2\sqrt{x}$};
-                        \node at (1,3) {$y = 1 + x$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:piecewise}
-            \end{minipage}
-      \end{minipage}
+    Sketch the graph and find the domain and range of the function
+    \begin{equation*}
+        f(x) = \begin{cases}
+                   2\sqrt{x} & \text{if}\ 0 \leq x \leq 1, \\
+                   1 + x     & \text{if}\ x > 1
+               \end{cases}
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The first branch is defined on $[0,1]$ and takes values in $[0,2]$,
+            with $f(1) = 2$. The second branch is defined on $(1,\infty)$ and
+            takes values in $(2,\infty)$. Hence the domain is $[0,\infty)$, and
+            the range is $[0,2] \cup (2,\infty) = [0,\infty)$. The graph is the
+            curve $y = 2\sqrt x$ on $[0,1]$, continued by the line $y = 1 + x$
+            for $x > 1$; the two pieces meet at $(1,2)$. The sketch is shown in
+            Figure~\ref{fig:piecewise}.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.9]
+                \draw[->] (-0.4,0) -- (3.2,0) node[below] {$x$};
+                \draw[->] (0,-0.4) -- (0,4.4) node[left] {$y$};
+                \draw[very thick, domain=0:1, samples=50]
+                    plot (\x, {2*sqrt(\x)});
+                \draw[very thick, domain=1:3, samples=2] plot (\x, {1 + \x});
+                \draw[dashed] (1,2) -- (1,0);
+                \node[below] at (1,0) {$1$};
+                \node at (1.2,1) {$y = 2\sqrt{x}$};
+                \node at (1,3) {$y = 1 + x$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:piecewise}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Let $x$ be any real number. The greatest integer not exceeding $x$ is
-      called the integer part of $x$, denoted by $\lfloor x \rfloor$. Sketch the
-      graph and find the domain and range of the function
-      \begin{equation*}
-            f(x) = \lfloor x \rfloor.
-      \end{equation*}
-      \begin{minipage}{\linewidth}
-            \solution
-            \noindent\begin{minipage}[t]{0.54\linewidth}
-                  \vspace{0pt}
-                  The formula makes sense for every real $x$, so the domain is
-                  $\mathbb R$. The output is always an integer, and every
-                  integer $n$ satisfies $\lfloor x \rfloor = n$ for
-                  $x \in [n,n + 1)$, so the range is $\mathbb Z$. The graph is a
-                  staircase, shown in Figure~\ref{fig:floor}: on each interval
-                  $[n,n + 1)$ it is the horizontal segment at height $n$, with
-                  the left endpoint included and the right endpoint excluded.
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.43\linewidth}
-                  \vspace{0pt}
-                  \centering
-                  \begin{tikzpicture}[scale=0.86]
-                        \draw[->] (-2.5,0) -- (3.3,0) node[below] {$x$};
-                        \draw[->] (0,-2.5) -- (0,3.3) node[left] {$y$};
-                        \foreach \k in {-2,...,2}
-                              {
-                                    \draw[very thick] (\k,\k) -- (\k+1,\k);
-                                    \fill (\k,\k) circle (3pt);
-                                    \draw[fill=white, very thick]
-                                          (\k+1,\k) circle (3pt);
-                              }
-                        \node[below] at (1,0) {$1$};
-                        \node at (-1.5,1.5) {$y = \lfloor x \rfloor$};
-                  \end{tikzpicture}
-                  \captionsetup{hypcap=false}
-                  \captionof{figure}{}
-                  \label{fig:floor}
-            \end{minipage}
-      \end{minipage}
+    Let $x$ be any real number. The greatest integer not exceeding $x$ is called
+    the integer part of $x$, denoted by $\lfloor x \rfloor$. Sketch the graph
+    and find the domain and range of the function
+    \begin{equation*}
+        f(x) = \lfloor x \rfloor.
+    \end{equation*}
+    \begin{minipage}{\linewidth}
+        \solution
+        \noindent\begin{minipage}[t]{0.54\linewidth}
+            \vspace{0pt}
+            The formula makes sense for every real $x$, so the domain is
+            $\mathbb R$. The output is always an integer, and every integer $n$
+            satisfies $\lfloor x \rfloor = n$ for $x \in [n,n + 1)$, so the
+            range is $\mathbb Z$. The graph is a staircase, shown in
+            Figure~\ref{fig:floor}: on each interval $[n,n + 1)$ it is the
+            horizontal segment at height $n$, with the left endpoint included
+            and the right endpoint excluded.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.43\linewidth}
+            \vspace{0pt}
+            \centering
+            \begin{tikzpicture}[scale=0.86]
+                \draw[->] (-2.5,0) -- (3.3,0) node[below] {$x$};
+                \draw[->] (0,-2.5) -- (0,3.3) node[left] {$y$};
+                \foreach \k in {-2,...,2}
+                    {
+                        \draw[very thick] (\k,\k) -- (\k+1,\k);
+                        \fill (\k,\k) circle (3pt);
+                        \draw[fill=white, very thick] (\k+1,\k) circle (3pt);
+                    }
+                \node[below] at (1,0) {$1$};
+                \node at (-1.5,1.5) {$y = \lfloor x \rfloor$};
+            \end{tikzpicture}
+            \captionsetup{hypcap=false}
+            \captionof{figure}{}
+            \label{fig:floor}
+        \end{minipage}
+    \end{minipage}
 \end{example}
 
 \begin{example}
-      Find the domain and range of the following functions
-      \begin{tasks}(2)
-            \task $f(x) = x/(2x - 1)$
-            \task $f(x) = \sqrt{1/x}$
-            \task $\sqrt{x^2}$
-            \task $\sqrt{x}^2$
-      \end{tasks}
-      \solution
-      \begin{tasks}
-            \task Since $2x - 1 \neq 0$, the domain is
-                  $\mathbb R \setminus \{1/2\}$. For the range, put
-                  $y = x/(2x - 1)$ and solve for $x$: from $2xy - y = x$ we get
-                  $x(2y - 1) = y$, hence $x = y/(2y - 1)$. This gives a preimage
-                  for every $y \neq 1/2$, so the range is also
-                  $\mathbb R \setminus \{1/2\}$.
-            \task The expression $\sqrt{1/x}$ requires $1/x \geq 0$, that is,
-                  $x > 0$; the domain is $(0,\infty)$. As $x \to 0^+$,
-                  $1/x \to \infty$, and as $x \to \infty$, $1/x \to 0$ without
-                  ever reaching $0$, so the range is $(0,\infty)$.
-            \task Since $\sqrt{x^2} = |x|$, the domain is $\mathbb R$ and the
-                  range is $[0,\infty)$.
-            \task The expression $(\sqrt x)^2$ requires $x \geq 0$, and for such
-                  $x$ it equals $x$; the domain is $[0,\infty)$ and the range is
-                  $[0,\infty)$.
-      \end{tasks}
+    Find the domain and range of the following functions
+    \begin{tasks}(2)
+        \task $f(x) = x/(2x - 1)$
+        \task $f(x) = \sqrt{1/x}$
+        \task $\sqrt{x^2}$
+        \task $\sqrt{x}^2$
+    \end{tasks}
+    \solution
+    \begin{tasks}
+        \task Since $2x - 1 \neq 0$, the domain is
+              $\mathbb R \setminus \{1/2\}$. For the range, put $y = x/(2x - 1)$
+              and solve for $x$: from $2xy - y = x$ we get $x(2y - 1) = y$,
+              hence $x = y/(2y - 1)$. This gives a preimage for every
+              $y \neq 1/2$, so the range is also $\mathbb R \setminus \{1/2\}$.
+        \task The expression $\sqrt{1/x}$ requires $1/x \geq 0$, that is,
+              $x > 0$; the domain is $(0,\infty)$. As $x \to 0^+$,
+              $1/x \to \infty$, and as $x \to \infty$, $1/x \to 0$ without ever
+              reaching $0$, so the range is $(0,\infty)$.
+        \task Since $\sqrt{x^2} = |x|$, the domain is $\mathbb R$ and the range
+              is $[0,\infty)$.
+        \task The expression $(\sqrt x)^2$ requires $x \geq 0$, and for such $x$
+              it equals $x$; the domain is $[0,\infty)$ and the range is
+              $[0,\infty)$.
+    \end{tasks}
 \end{example}
 
 \section{Properties of functions}
@@ -473,27 +463,27 @@ and so on.
 \subsection{Boundedness}
 
 \begin{definition}[Boundedness]
-      Let $D$ be the domain of $f$, and suppose $X \subseteq D$. If there exists
-      a number $K_1$ such that for all $x \in X$,
-      \begin{equation*}
-            f(x) \leq K_1,
-      \end{equation*}
-      then $K_1$ is called an \emph{upper bound}\index{upper bound} of $f$ on
-      $X$. If there exists a number $K_2$ such that for all $x \in X$,
-      \begin{equation*}
-            f(x) \geq K_2,
-      \end{equation*}
-      then $K_2$ is called an \emph{lower bound}\index{lower bound} of $f$ on
-      $X$. If there exists a number $M$ such that for all $x \in X$,
-      \begin{equation*}
-            |f(x)| \leq M,
-      \end{equation*}
-      then $f$ is said to be \emph{bounded}\index{bound} on $X$. If for every
-      real number $M > 0$, there exists some $x \in X$ such that
-      \begin{equation*}
-            |f(x)| > M,
-      \end{equation*}
-      then $f$ is said to be \emph{unbounded}\index{unbound} on $X$.
+    Let $D$ be the domain of $f$, and suppose $X \subseteq D$. If there exists a
+    number $K_1$ such that for all $x \in X$,
+    \begin{equation*}
+        f(x) \leq K_1,
+    \end{equation*}
+    then $K_1$ is called an \emph{upper bound}\index{upper bound} of $f$ on $X$.
+    If there exists a number $K_2$ such that for all $x \in X$,
+    \begin{equation*}
+        f(x) \geq K_2,
+    \end{equation*}
+    then $K_2$ is called an \emph{lower bound}\index{lower bound} of $f$ on $X$.
+    If there exists a number $M$ such that for all $x \in X$,
+    \begin{equation*}
+        |f(x)| \leq M,
+    \end{equation*}
+    then $f$ is said to be \emph{bounded}\index{bound} on $X$. If for every real
+    number $M > 0$, there exists some $x \in X$ such that
+    \begin{equation*}
+        |f(x)| > M,
+    \end{equation*}
+    then $f$ is said to be \emph{unbounded}\index{unbound} on $X$.
 \end{definition}
 
 \subsection{Monotonicity}
