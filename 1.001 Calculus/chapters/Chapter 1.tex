@@ -83,7 +83,7 @@ We should notice that:
     \end{enumerate}
 \end{example}
 
-\begin{definition}[Injective, surjective and bijective]
+\begin{definition}[Injective, Surjective and Bijective]
     Let $f \colon A \to B$ be a mapping. It is
     \emph{injective}\index{injective}\footnote{An injective mapping is also
     called one-to-one.} if distinct elements of $A$ always have distinct images:
@@ -102,7 +102,7 @@ We should notice that:
         \item $f \colon \{1, 2\} \to \{2, 3, 4\},\ x \mapsto 2x$;
         \item $f \colon \{1, 2\} \to \{1, 4\},\ x \mapsto x^2$;
         \item $f \colon \{-1, 1\} \to \{1\},\ x \mapsto |x|$;
-        \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto e^{x}$;
+        \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto \mathrm{e}^x$;
         \item $f \colon \mathbb R \to [0,\infty),\ x \mapsto x^2$;
         \item $f \colon [0,\infty) \to [0,\infty),\ x \mapsto x^2$;
         \item $f \colon \mathbb R \to \mathbb R,\ x \mapsto x^3$;
@@ -119,7 +119,8 @@ We should notice that:
         \item This mapping is injective and surjective, so it is bijective.
         \item This mapping is not injective, since $f(-1) = f(1) = 1$; it is
               surjective, hence not bijective.
-        \item This mapping is injective, since $e^{x_1} = e^{x_2}$ implies
+        \item This mapping is injective, since
+              $\mathrm{e}^{x_1} = \mathrm{e}^{x_2}$ implies
               $x_1 = x_2$; it is not surjective because negative real numbers
               have no preimage, hence not bijective.
         \item This mapping is surjective, as every non-negative real number can
@@ -473,18 +474,94 @@ and so on.
     \begin{equation*}
         f(x) \geq K_2,
     \end{equation*}
-    then $K_2$ is called an \emph{lower bound}\index{lower bound} of $f$ on $X$.
+    then $K_2$ is called a \emph{lower bound}\index{lower bound} of $f$ on $X$.
     If there exists a number $M$ such that for all $x \in X$,
     \begin{equation*}
         |f(x)| \leq M,
     \end{equation*}
-    then $f$ is said to be \emph{bounded}\index{bound} on $X$. If for every real
-    number $M > 0$, there exists some $x \in X$ such that
+    then $f$ is said to be \emph{bounded}\index{bounded} on $X$. If for every
+    real number $M > 0$, there exists some $x \in X$ such that
     \begin{equation*}
         |f(x)| > M,
     \end{equation*}
-    then $f$ is said to be \emph{unbounded}\index{unbound} on $X$.
+    then $f$ is said to be \emph{unbounded}\index{unbounded} on $X$.
 \end{definition}
+
+\begin{remark}
+    A function $f$ is bounded on $X$ if and only if $f$ has both an upper bound
+    and a lower bound on $X$.
+\end{remark}
+\begin{proof}
+    If $f$ is bounded on $X$, then there exists $M \in \mathbb R$ such that
+    $|f(x)| \leq M$ for all $x \in X$. Hence
+    \begin{equation*}
+        -M \leq f(x) \leq M,
+    \end{equation*}
+    so $M$ is an upper bound and $-M$ is a lower bound of $f$ on $X$.
+
+    Conversely, suppose that $K_1$ is an upper bound and $K_2$ is a lower bound
+    of $f$ on $X$. Then $K_2 \leq f(x) \leq K_1$ for all $x \in X$. Taking
+    $M = \max\{|K_1|, |K_2|\}$, we obtain
+    \begin{equation*}
+        -M \leq K_2 \leq f(x) \leq K_1 \leq M,
+    \end{equation*}
+    and therefore $|f(x)| \leq M$ for all $x \in X$. Hence $f$ is bounded on
+    $X$.
+\end{proof}
+
+\begin{example}
+    Prove that the function
+    \begin{equation*}
+        f(x) = 2\sin x + 1,\quad x \in \mathbb R,
+    \end{equation*}
+    is bounded.
+    \solution
+    For every $x \in \mathbb R$, we have
+    \begin{equation*}
+        -1 \leq \sin x \leq 1.
+    \end{equation*}
+    Multiplying by $2$ and adding $1$ gives
+    \begin{equation*}
+        -1 \leq 2\sin x + 1 \leq 3,
+    \end{equation*}
+    that is, $-1 \leq f(x) \leq 3$ for all $x \in \mathbb R$. Thus $3$ is an
+    upper bound and $-1$ is a lower bound of $f$ on $\mathbb R$. Equivalently,
+    \begin{equation*}
+        |f(x)| \leq 3 \quad \text{for all } x \in \mathbb R.
+    \end{equation*}
+    Taking $M = 3$ in the definition of boundedness, we conclude that $f$ is
+    bounded on $\mathbb R$.
+\end{example}
+
+\begin{example}
+    Let $f(x) = \tan x$. Prove that $f$ is bounded on
+    $\left[-\uppi / 4, \uppi / 4\right]$, but unbounded on
+    $\left(0, \uppi / 2\right)$.
+    \solution
+    Since $\tan x$ is increasing on
+    $\left(-\uppi / 2, \uppi / 2\right)$, for every
+    $x \in \left[-\uppi / 4, \uppi / 4\right]$ we have
+    \begin{equation*}
+        -1
+        = \tan\left(-\frac{\uppi}{4}\right)
+        \leq \tan x
+        \leq \tan\left(\frac{\uppi}{4}\right)
+        = 1.
+    \end{equation*}
+    Hence $|f(x)| \leq 1$ on $\left[-\uppi / 4, \uppi / 4\right]$.
+    Taking $M = 1$ in the definition of boundedness, $f$ is bounded on this
+    interval.
+
+    On the other hand, $\tan x$ takes every positive real value on
+    $\left(0, \uppi / 2\right)$. Given any $M > 0$, choose
+    $x \in \left(0, \uppi / 2\right)$ such that $\tan x = M + 1$; equivalently,
+    $x = \arctan(M + 1)$. Then
+    \begin{equation*}
+        |f(x)| = |\tan x| = M + 1 > M.
+    \end{equation*}
+    Since such an $x$ exists for every $M > 0$, $f$ is unbounded on
+    $\left(0, \uppi / 2\right)$.
+\end{example}
 
 \subsection{Monotonicity}
 
