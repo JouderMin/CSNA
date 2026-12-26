@@ -120,9 +120,9 @@ We should notice that:
         \item This mapping is not injective, since $f(-1) = f(1) = 1$; it is
               surjective, hence not bijective.
         \item This mapping is injective, since
-              $\mathrm{e}^{x_1} = \mathrm{e}^{x_2}$ implies
-              $x_1 = x_2$; it is not surjective because negative real numbers
-              have no preimage, hence not bijective.
+              $\mathrm{e}^{x_1} = \mathrm{e}^{x_2}$ implies $x_1 = x_2$; it is
+              not surjective because negative real numbers have no preimage,
+              hence not bijective.
         \item This mapping is surjective, as every non-negative real number can
               be written as a square; it is not injective because
               $f(-x) = f(x)$, hence not bijective.
@@ -534,33 +534,28 @@ and so on.
 \end{example}
 
 \begin{example}
-    Let $f(x) = \tan x$. Prove that $f$ is bounded on
-    $\left[-\uppi / 4, \uppi / 4\right]$, but unbounded on
-    $\left(0, \uppi / 2\right)$.
+    Let $f(x) = \tan x$. Prove that $f$ is bounded on $[-\uppi / 4, \uppi / 4]$,
+    but unbounded on $(0, \uppi / 2)$.
     \solution
-    Since $\tan x$ is increasing on
-    $\left(-\uppi / 2, \uppi / 2\right)$, for every
-    $x \in \left[-\uppi / 4, \uppi / 4\right]$ we have
+    Since $\tan x$ is increasing on $(-\uppi / 2, \uppi / 2)$, for every
+    $x \in [-\uppi / 4, \uppi / 4]$ we have
     \begin{equation*}
-        -1
-        = \tan\left(-\frac{\uppi}{4}\right)
-        \leq \tan x
-        \leq \tan\left(\frac{\uppi}{4}\right)
-        = 1.
+        -1 =    \tan\ab(-\frac{\uppi}{4})
+           \leq \tan x
+           \leq \tan\ab(\frac{\uppi}{4})
+           =    1.
     \end{equation*}
-    Hence $|f(x)| \leq 1$ on $\left[-\uppi / 4, \uppi / 4\right]$.
-    Taking $M = 1$ in the definition of boundedness, $f$ is bounded on this
-    interval.
+    Hence $|f(x)| \leq 1$ on $[-\uppi / 4, \uppi / 4]$. Taking $M = 1$ in the
+    definition of boundedness, $f$ is bounded on this interval.
 
     On the other hand, $\tan x$ takes every positive real value on
-    $\left(0, \uppi / 2\right)$. Given any $M > 0$, choose
-    $x \in \left(0, \uppi / 2\right)$ such that $\tan x = M + 1$; equivalently,
-    $x = \arctan(M + 1)$. Then
+    $(0, \uppi / 2)$. Given any $M > 0$, choose $x \in (0, \uppi / 2)$ such that
+    $\tan x = M + 1$; equivalently, $x = \arctan(M + 1)$. Then
     \begin{equation*}
         |f(x)| = |\tan x| = M + 1 > M.
     \end{equation*}
     Since such an $x$ exists for every $M > 0$, $f$ is unbounded on
-    $\left(0, \uppi / 2\right)$.
+    $(0, \uppi / 2)$.
 \end{example}
 
 \subsection{Monotonicity}
