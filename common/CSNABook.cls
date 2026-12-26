@@ -89,7 +89,6 @@
 \RequirePackage{thmtools}
 \RequirePackage{siunitx}
 \RequirePackage{tasks}
-\RequirePackage{microtype}
 \RequirePackage{calc}
 \RequirePackage{makeidx}
 
