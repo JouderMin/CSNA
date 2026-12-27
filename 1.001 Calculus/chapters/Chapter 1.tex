@@ -397,22 +397,17 @@ and so on.
     \begin{equation*}
         f(x) = \lfloor x \rfloor.
     \end{equation*}
-    \begin{minipage}{\linewidth}
-        \solution
-        \noindent\begin{minipage}[t]{0.54\linewidth}
-            \vspace{0pt}
-            The formula makes sense for every real $x$, so the domain is
-            $\mathbb R$. The output is always an integer, and every integer $n$
-            satisfies $\lfloor x \rfloor = n$ for $x \in [n,n + 1)$, so the
-            range is $\mathbb Z$. The graph is a staircase, shown in
-            Figure~\ref{fig:floor}: on each interval $[n,n + 1)$ it is the
-            horizontal segment at height $n$, with the left endpoint included
-            and the right endpoint excluded.
-        \end{minipage}
-        \hfill
-        \begin{minipage}[t]{0.43\linewidth}
-            \vspace{0pt}
-            \centering
+
+    \solution
+
+    The formula makes sense for every real $x$, so the domain is $\mathbb R$.
+    The output is always an integer, and every integer $n$ satisfies
+    $\lfloor x \rfloor = n$ for $x \in [n,n + 1)$, so the range is $\mathbb Z$.
+    The graph is a staircase, shown in Figure~\ref{fig:floor}: on each interval
+    $[n,n + 1)$ it is the horizontal segment at height $n$, with the left
+    endpoint included and the right endpoint excluded.
+    \begin{figure}[H]
+        \begin{center}
             \begin{tikzpicture}[scale=0.86]
                 \draw[->] (-2.5,0) -- (3.3,0) node[below] {$x$};
                 \draw[->] (0,-2.5) -- (0,3.3) node[left] {$y$};
@@ -425,11 +420,11 @@ and so on.
                 \node[below] at (1,0) {$1$};
                 \node at (-1.5,1.5) {$y = \lfloor x \rfloor$};
             \end{tikzpicture}
-            \captionsetup{hypcap=false}
-            \captionof{figure}{}
-            \label{fig:floor}
-        \end{minipage}
-    \end{minipage}
+        \end{center}
+        \captionsetup{hypcap=false}
+        \captionof{figure}{}
+        \label{fig:floor}
+    \end{figure}
 \end{example}
 
 \begin{example}
@@ -765,6 +760,92 @@ itself.
 \end{example}
 
 \section{Inverse functions}
+
+\begin{definition}[Inverse function]
+    Let $f \colon D \to \mathbb R$ be a function and suppose that $f$ is
+    injective on $D$. Then for every $y \in f(D)$ there is a unique $x \in D$
+    such that $f(x) = y$. The \emph{inverse function}\index{inverse function} of
+    $f$ is the function $f^{-1} \colon f(D) \to D$ defined by
+    \begin{equation*}
+        f^{-1}(y) = x \quad \Longleftrightarrow \quad f(x) = y.
+    \end{equation*}
+    Its domain is $D_{f^{-1}} = f(D)$ and its range is $R_{f^{-1}} = D$.
+\end{definition}
+
+The notation $f^{-1}$ denotes the inverse function, not the reciprocal $1/f(x)$.
+For every $x \in D$ and every $y \in f(D)$,
+\begin{equation*}
+    f^{-1}(f(x)) = x, \qquad f(f^{-1}(y)) = y.
+\end{equation*}
+
+If $P(a,b)$ lies on the graph of $y = f(x)$, then $f(a) = b$ and hence
+$f^{-1}(b) = a$. Thus $Q(b,a)$ lies on the graph of $y = f^{-1}(x)$. Swapping
+the coordinates of $P$ reflects it across the line $y = x$, so the graphs of $f$
+and $f^{-1}$ are symmetric about $y = x$, as shown in
+Figure~\ref{fig:inverse-reflection}.
+
+\begin{center}
+    \begin{tikzpicture}
+        \draw[->] (-0.2,0) -- (4.6,0) node[below] {$x$};
+        \draw[->] (0,-0.2) -- (0,3.726) node[left] {$y$};
+        \draw[dashed] (0,0) -- (3.35,3.35);
+        \draw[very thick] (0.35,0.75) .. controls (0.55,1.3) and (0.85,2.0)
+            .. (1.1,2.4) .. controls (1.35,2.8) and (1.85,3.0) .. (2.35,3.15);
+        \draw[very thick] (0.75,0.35) .. controls (1.3,0.55) and (2.0,0.85)
+            .. (2.4,1.1) .. controls (2.8,1.35) and (3.0,1.85) .. (3.15,2.35);
+        \draw[dashed] (1.1,2.4) -- (2.4,1.1);
+        \draw (1.835,1.835) -- (1.75,1.92) -- (1.665,1.835);
+        \fill (1.1,2.4) circle (2.5pt);
+        \fill (2.4,1.1) circle (2.5pt);
+        \node[above left] at (1.444,2.524) {$P(a,b)$};
+        \node[below right] at (2.4,1.1) {$Q(b,a)$};
+        \node at (1.45,3.55) {$y = f(x)$};
+        \node at (3.45,3.5) {$y = x$};
+        \node at (3.8,2.587) {$y = f^{-1}(x)$};
+        \node[below left] at (0,0) {$O$};
+    \end{tikzpicture}
+    \captionsetup{hypcap=false}
+    \captionof{figure}{}
+    \label{fig:inverse-reflection}
+\end{center}
+
+Every strictly monotonic function is injective and therefore has an inverse
+function on its range. Moreover, the inverse has the same strict monotonicity:
+the inverse of a strictly increasing function is strictly increasing, and the
+inverse of a strictly decreasing function is strictly decreasing.
+
+\begin{example}
+    Find the inverse function of $f(x) = 3x - 2$ on $\mathbb R$.
+    \solution
+    The function $f$ is strictly increasing on $\mathbb R$, so it is injective
+    and has an inverse. Let $y = 3x - 2$. Solving for $x$ gives
+    \begin{equation*}
+        x = \frac{y + 2}{3}.
+    \end{equation*}
+    Hence $f^{-1}(y) = (y + 2)/3$ for $y \in \mathbb R$. Renaming the input
+    variable,
+    \begin{equation*}
+        f^{-1}(x) = \frac{x + 2}{3},\quad x \in \mathbb R.
+    \end{equation*}
+\end{example}
+
+\begin{samepage}
+    \begin{example}
+        Explain why $f(x) = x^2$ has no inverse on $\mathbb R$, and find its
+        inverse on $[0,\infty)$.
+
+        \solution
+        On $\mathbb R$, $f(-1) = f(1) = 1$, so $f$ is not injective and
+        therefore does not have an inverse function on $\mathbb R$.
+
+        On $[0,\infty)$, $f$ is strictly increasing by Example 1.14, so it is
+        injective. For $y \geq 0$, the equation $y = x^2$ has the unique
+        non-negative solution $x = \sqrt{y}$. Thus
+        \begin{equation*}
+            f^{-1}(x) = \sqrt{x},\quad x \in [0,\infty).
+        \end{equation*}
+    \end{example}
+\end{samepage}
 
 \section{Composition of functions}
 
